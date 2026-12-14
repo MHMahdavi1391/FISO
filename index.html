@@ -170,6 +170,45 @@
       .tree { width:min(100%,500px); }
     }
     @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important; scroll-behavior:auto!important; transition:none!important; } }
+
+    /* Refined navigation and responsive spacing */
+    header { gap:16px; }
+    .brand { padding:7px 11px 7px 8px; border:1px solid rgba(255,255,255,.09); border-radius:16px; background:rgba(255,255,255,.035); transition:background .2s,border-color .2s; }
+    .brand:hover { background:rgba(255,255,255,.07); border-color:rgba(246,215,139,.28); }
+    .top-note { display:inline-flex; align-items:center; gap:8px; }
+    .top-note::before { content:"✦"; color:var(--gold); font-size:13px; }
+    .hero { gap:clamp(28px,5vw,64px); }
+    .tree-stage { --tree-x:0px; --tree-y:0px; --tree-rotate:0deg; perspective:900px; }
+    .tree-stage .glow { width:min(82%,390px); height:min(82%,390px); background:radial-gradient(circle,rgba(111,201,173,.23),rgba(61,128,126,.08) 48%,transparent 72%); filter:blur(48px); }
+    .tree {
+      transform-origin:50% 82%;
+      filter:drop-shadow(0 25px 22px rgba(0,0,0,.35)) drop-shadow(0 0 18px rgba(116,204,173,.10));
+      will-change:transform;
+    }
+    @keyframes float {
+      0%,100% { transform:translate3d(var(--tree-x),var(--tree-y),0) rotate(var(--tree-rotate)) translateY(0); }
+      50% { transform:translate3d(var(--tree-x),var(--tree-y),0) rotate(var(--tree-rotate)) translateY(-8px); }
+    }
+    .tree-stage::before { top:14%; left:9%; }
+    .tree-stage::after { right:8%; bottom:18%; }
+    .tree-stage .tree { transition:filter .35s ease; }
+    .tree-stage:hover .tree { filter:drop-shadow(0 29px 26px rgba(0,0,0,.4)) drop-shadow(0 0 24px rgba(116,204,173,.16)); }
+    .hero-copy { position:relative; z-index:1; }
+    .hero-actions a { transition:transform .2s,background .2s,color .2s; }
+    .primary-link:hover { transform:translateY(-2px); }
+    .sub-link:hover { color:var(--gold); }
+    .section-head h2 { letter-spacing:-.5px; }
+    .form-card { border-color:rgba(255,255,255,.13); }
+    .send:focus-visible, .primary-link:focus-visible, .sub-link:focus-visible { outline:2px solid var(--mint); outline-offset:4px; }
+    @media (max-width:800px) {
+      header { align-items:center; }
+      .tree-stage { perspective:none; }
+      .tree { animation:float 6s ease-in-out infinite; }
+    }
+    @media (hover:none), (pointer:coarse) {
+      .tree-stage .tree { animation:float 6s ease-in-out infinite; }
+    }
+
   </style>
 </head>
 <body>
@@ -322,6 +361,30 @@
     const sendButton = document.getElementById("sendButton");
     const statusBox = document.getElementById("status");
 
+
+    // Desktop-only gentle parallax: the tree follows the pointer by a few pixels.
+    const treeStage = document.querySelector(".tree-stage");
+    const treeGraphic = treeStage?.querySelector(".tree");
+    if (treeStage && treeGraphic && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      let pointerFrame = 0;
+      treeStage.addEventListener("pointermove", event => {
+        const rect = treeStage.getBoundingClientRect();
+        const nx = (event.clientX - rect.left) / rect.width - 0.5;
+        const ny = (event.clientY - rect.top) / rect.height - 0.5;
+        cancelAnimationFrame(pointerFrame);
+        pointerFrame = requestAnimationFrame(() => {
+          treeStage.style.setProperty("--tree-x", (nx * 9).toFixed(1) + "px");
+          treeStage.style.setProperty("--tree-y", (ny * 7).toFixed(1) + "px");
+          treeStage.style.setProperty("--tree-rotate", (nx * 1.4).toFixed(2) + "deg");
+        });
+      });
+      treeStage.addEventListener("pointerleave", () => {
+        treeStage.style.setProperty("--tree-x", "0px");
+        treeStage.style.setProperty("--tree-y", "0px");
+        treeStage.style.setProperty("--tree-rotate", "0deg");
+      });
+    }
+
     const toPersianDigits = value => String(value).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
 
     wishInput.addEventListener("input", () => {
@@ -373,27 +436,21 @@
           text: message
         });
 
-        const response = await fetch(`${EITAA_API_BASE}/${encodeURIComponent(EITAA_TOKEN)}/sendMessage`, {
+        // The endpoint accepts the POST, but its response is not readable cross-origin.
+        // no-cors lets the browser send a safelisted form request; the opaque response
+        // cannot confirm delivery, so the UI must not claim a verified success.
+        await fetch(`${EITAA_API_BASE}/${encodeURIComponent(EITAA_TOKEN)}/sendMessage`, {
           method: "POST",
+          mode: "no-cors",
           headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
           body: body.toString()
         });
 
-        let result;
-        try { result = await response.json(); }
-        catch { throw new Error("پاسخ سرویس قابل خواندن نبود."); }
-
-        if (!response.ok || result.ok !== true) {
-          throw new Error(result.description || result.message || "سرویس ارسال پیام را نپذیرفت.");
-        }
-
-        showStatus("آرزوت با موفقیت به درخت سپرده شد. ممنون که امیدت رو با ما قسمت کردی ✨", "success");
+        showStatus("درخواست ارسال شد. به‌دلیل محدودیت پاسخ‌دهی ایتایار، سایت نمی‌تواند رسید قطعی دریافت کند؛ اگر پیام در گروه ظاهر نشد، کمی بعد بررسی کن. ✨", "success");
         form.reset();
         counter.textContent = "۰ / ۱۲۰۰";
       } catch (error) {
-        const msg = error instanceof TypeError
-          ? "پاسخ API از مرورگر قابل دریافت نیست؛ احتمالاً محدودیت CORS یا مشکل شبکه وجود دارد. اگر درخواست در ایتایار ثبت شده باشد، ممکن است پیام ارسال شده باشد؛ دوباره پشت‌سرهم تلاش نکن."
-          : (error.message || "ارسال آرزو انجام نشد.");
+        const msg = "ارتباط با ایتایار برقرار نشد. هنوز نمی‌توان گفت آرزو ارسال شده یا نه؛ قبل از تلاش دوباره، گروه ایتا را بررسی کن.";
         showStatus(`ارسال انجام نشد: ${msg}`, "error");
       } finally {
         sendButton.disabled = false;
