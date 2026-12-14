@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#10172b">
   <meta name="description" content="درخت آرزوها؛ آرزویت را به شاخه‌ای از این درخت بسپار.">
   <title>درخت آرزوها | یک آرزو، یک روشنایی</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -170,6 +171,45 @@
       .tree { width:min(100%,500px); }
     }
     @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important; scroll-behavior:auto!important; transition:none!important; } }
+
+    /* Refined navigation and responsive spacing */
+    header { gap:16px; }
+    .brand { padding:7px 11px 7px 8px; border:1px solid rgba(255,255,255,.09); border-radius:16px; background:rgba(255,255,255,.035); transition:background .2s,border-color .2s; }
+    .brand:hover { background:rgba(255,255,255,.07); border-color:rgba(246,215,139,.28); }
+    .top-note { display:inline-flex; align-items:center; gap:8px; }
+    .top-note::before { content:"✦"; color:var(--gold); font-size:13px; }
+    .hero { gap:clamp(28px,5vw,64px); }
+    .tree-stage { --tree-x:0px; --tree-y:0px; --tree-rotate:0deg; perspective:900px; }
+    .tree-stage .glow { width:min(82%,390px); height:min(82%,390px); background:radial-gradient(circle,rgba(111,201,173,.23),rgba(61,128,126,.08) 48%,transparent 72%); filter:blur(48px); }
+    .tree {
+      transform-origin:50% 82%;
+      filter:drop-shadow(0 25px 22px rgba(0,0,0,.35)) drop-shadow(0 0 18px rgba(116,204,173,.10));
+      will-change:transform;
+    }
+    @keyframes float {
+      0%,100% { transform:translate3d(var(--tree-x),var(--tree-y),0) rotate(var(--tree-rotate)) translateY(0); }
+      50% { transform:translate3d(var(--tree-x),var(--tree-y),0) rotate(var(--tree-rotate)) translateY(-8px); }
+    }
+    .tree-stage::before { top:14%; left:9%; }
+    .tree-stage::after { right:8%; bottom:18%; }
+    .tree-stage .tree { transition:filter .35s ease; }
+    .tree-stage:hover .tree { filter:drop-shadow(0 29px 26px rgba(0,0,0,.4)) drop-shadow(0 0 24px rgba(116,204,173,.16)); }
+    .hero-copy { position:relative; z-index:1; }
+    .hero-actions a { transition:transform .2s,background .2s,color .2s; }
+    .primary-link:hover { transform:translateY(-2px); }
+    .sub-link:hover { color:var(--gold); }
+    .section-head h2 { letter-spacing:-.5px; }
+    .form-card { border-color:rgba(255,255,255,.13); }
+    .send:focus-visible, .primary-link:focus-visible, .sub-link:focus-visible { outline:2px solid var(--mint); outline-offset:4px; }
+    @media (max-width:800px) {
+      header { align-items:center; }
+      .tree-stage { perspective:none; }
+      .tree { animation:float 6s ease-in-out infinite; }
+    }
+    @media (hover:none), (pointer:coarse) {
+      .tree-stage .tree { animation:float 6s ease-in-out infinite; }
+    }
+
   </style>
 </head>
 <body>
@@ -216,6 +256,21 @@
   <path d="M197 423h46v78h-46z" rx="7" fill="url(#trunk)"/>
   <path d="M220 73 153 174l39-5-91 105 59-7-91 104h103l-57 71h210l-57-71h103l-91-104 59 7-91-105 39 5z" fill="#071d20" opacity=".4" transform="translate(0 8)"/>
   <path d="M220 67 153 171l39-5-91 105 59-7-91 104h103l-57 71h210l-57-71h103l-91-104 59 7-91-105 39 5z" fill="url(#pine)" stroke="#9bd6b6" stroke-opacity=".38" stroke-width="2.5" stroke-linejoin="round"/>
+  <g class="pine-needles" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".72">
+    <g stroke="#a7d4a9" stroke-width="2.2">
+      <path d="M218 94l-28 34 22-5-40 42 28-7-43 35M222 94l26 34-20-5 39 42-27-7 43 35"/>
+      <path d="M183 174l-43 46 35-8-48 47 36-8-45 47M257 174l43 46-35-8 48 47-36-8 45 47"/>
+      <path d="M145 281l-48 48 40-9-43 45 38-8-34 38M295 281l48 48-40-9 43 45-38-8 34 38"/>
+      <path d="M169 390l-29 31 27-5-25 29M271 390l29 31-27-5 25 29"/>
+    </g>
+    <g stroke="#0b302d" stroke-width="3.2" opacity=".85">
+      <path d="M217 110l-33 43M225 110l31 43M167 193l-46 54M273 193l46 54M126 300l-35 43M314 300l35 43"/>
+    </g>
+    <g stroke="#d2e8bb" stroke-width="1.1" opacity=".55">
+      <path d="M204 133l-24 19m43-24 22 20M165 221l-34 34m144-34 34 34M123 327l-31 32m216-32 31 32M179 405l-19 20m101-20 19 20"/>
+    </g>
+  </g>
+
   <path d="M220 80 165 166l39-3-88 103 58-5-85 100h85l-44 66h180l-44-66h85l-85-100 58 5-88-103 39 3z" fill="url(#pineLight)" opacity=".42"/>
   <path d="M220 80 158 170l30-4-86 104 59-6-88 103h91M220 80l62 90-30-4 86 104-59-6 88 103h-91" fill="none" stroke="#c1ebca" stroke-opacity=".25" stroke-width="3" stroke-linecap="round"/>
   <path d="M135 260c48 26 113 31 170 8 18-7 32-16 45-27M112 350c65 32 148 34 216 4 11-5 20-10 29-16M153 423c43 19 94 20 137 2" fill="none" stroke="#f3d89a" stroke-width="3" stroke-linecap="round" opacity=".75"/>
@@ -322,6 +377,30 @@
     const sendButton = document.getElementById("sendButton");
     const statusBox = document.getElementById("status");
 
+
+    // Desktop-only gentle parallax: the tree follows the pointer by a few pixels.
+    const treeStage = document.querySelector(".tree-stage");
+    const treeGraphic = treeStage?.querySelector(".tree");
+    if (treeStage && treeGraphic && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      let pointerFrame = 0;
+      treeStage.addEventListener("pointermove", event => {
+        const rect = treeStage.getBoundingClientRect();
+        const nx = (event.clientX - rect.left) / rect.width - 0.5;
+        const ny = (event.clientY - rect.top) / rect.height - 0.5;
+        cancelAnimationFrame(pointerFrame);
+        pointerFrame = requestAnimationFrame(() => {
+          treeStage.style.setProperty("--tree-x", (nx * 9).toFixed(1) + "px");
+          treeStage.style.setProperty("--tree-y", (ny * 7).toFixed(1) + "px");
+          treeStage.style.setProperty("--tree-rotate", (nx * 1.4).toFixed(2) + "deg");
+        });
+      });
+      treeStage.addEventListener("pointerleave", () => {
+        treeStage.style.setProperty("--tree-x", "0px");
+        treeStage.style.setProperty("--tree-y", "0px");
+        treeStage.style.setProperty("--tree-rotate", "0deg");
+      });
+    }
+
     const toPersianDigits = value => String(value).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
 
     wishInput.addEventListener("input", () => {
@@ -373,27 +452,21 @@
           text: message
         });
 
-        const response = await fetch(`${EITAA_API_BASE}/${encodeURIComponent(EITAA_TOKEN)}/sendMessage`, {
+        // The endpoint accepts the POST, but its response is not readable cross-origin.
+        // no-cors lets the browser send a safelisted form request; the opaque response
+        // cannot confirm delivery, so the UI must not claim a verified success.
+        await fetch(`${EITAA_API_BASE}/${encodeURIComponent(EITAA_TOKEN)}/sendMessage`, {
           method: "POST",
+          mode: "no-cors",
           headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
           body: body.toString()
         });
 
-        let result;
-        try { result = await response.json(); }
-        catch { throw new Error("پاسخ سرویس قابل خواندن نبود."); }
-
-        if (!response.ok || result.ok !== true) {
-          throw new Error(result.description || result.message || "سرویس ارسال پیام را نپذیرفت.");
-        }
-
-        showStatus("آرزوت با موفقیت به درخت سپرده شد. ممنون که امیدت رو با ما قسمت کردی ✨", "success");
+        showStatus("درخواست ارسال شد. به‌دلیل محدودیت پاسخ‌دهی ایتایار، سایت نمی‌تواند رسید قطعی دریافت کند؛ اگر پیام در گروه ظاهر نشد، کمی بعد بررسی کن. ✨", "success");
         form.reset();
         counter.textContent = "۰ / ۱۲۰۰";
       } catch (error) {
-        const msg = error instanceof TypeError
-          ? "پاسخ API از مرورگر قابل دریافت نیست؛ احتمالاً محدودیت CORS یا مشکل شبکه وجود دارد. اگر درخواست در ایتایار ثبت شده باشد، ممکن است پیام ارسال شده باشد؛ دوباره پشت‌سرهم تلاش نکن."
-          : (error.message || "ارسال آرزو انجام نشد.");
+        const msg = "ارتباط با ایتایار برقرار نشد. هنوز نمی‌توان گفت آرزو ارسال شده یا نه؛ قبل از تلاش دوباره، گروه ایتا را بررسی کن.";
         showStatus(`ارسال انجام نشد: ${msg}`, "error");
       } finally {
         sendButton.disabled = false;
