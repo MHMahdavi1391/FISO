@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10172b">
+  <meta name="description" content="درخت آرزوها؛ آرزویت را به شاخه‌ای از این درخت بسپار.">
+  <title>درخت آرزوها | یک آرزو، یک روشنایی</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1020;
+      --panel: rgba(20, 29, 52, .78);
+      --panel-2: rgba(255,255,255,.055);
+      --line: rgba(255,255,255,.11);
+      --text: #f6f5ff;
+      --muted: #aab4ca;
+      --gold: #f6d78b;
+      --mint: #8de0cf;
+      --pink: #e9a8c7;
+      --blue: #9cc9f4;
+      --danger: #ff9caa;
+      --shadow: 0 24px 80px rgba(0,0,0,.32);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--text);
+      font-family: "Vazirmatn", Tahoma, sans-serif;
+      background:
+        radial-gradient(ellipse at 50% -15%, rgba(86,103,171,.28), transparent 48%),
+        radial-gradient(circle at 10% 35%, rgba(70,135,151,.12), transparent 28%),
+        radial-gradient(circle at 90% 70%, rgba(140,87,139,.12), transparent 30%),
+        var(--bg);
+      overflow-x: hidden;
+    }
+    body::before {
+      content:""; position:fixed; inset:0; pointer-events:none; opacity:.42;
+      background-image: radial-gradient(1px 1px at 12% 18%, #fff 45%, transparent 60%),
+        radial-gradient(1px 1px at 78% 12%, #fff 45%, transparent 60%),
+        radial-gradient(1px 1px at 61% 37%, #fff 45%, transparent 60%),
+        radial-gradient(1px 1px at 27% 71%, #fff 45%, transparent 60%),
+        radial-gradient(1px 1px at 89% 83%, #fff 45%, transparent 60%);
+      background-size: 330px 270px;
+    }
+    .wrap { width:min(1120px, calc(100% - 36px)); margin:auto; position:relative; }
+    header { display:flex; justify-content:space-between; align-items:center; padding:25px 0; }
+    .brand { display:flex; align-items:center; gap:11px; color:var(--text); text-decoration:none; font-weight:800; letter-spacing:-.3px; }
+    .brand-mark { width:39px; height:39px; display:grid; place-items:center; border:1px solid rgba(246,215,139,.42); border-radius:13px; color:var(--gold); background:rgba(246,215,139,.08); font-size:21px; }
+    .top-note { color:var(--muted); font-size:12px; border:1px solid var(--line); padding:8px 13px; border-radius:99px; background:rgba(255,255,255,.035); }
+    .hero { display:grid; grid-template-columns: 1.02fr .98fr; gap:46px; align-items:center; padding:40px 0 72px; }
+    .eyebrow { display:inline-flex; gap:8px; align-items:center; color:var(--gold); font-size:13px; font-weight:700; letter-spacing:.2px; }
+    .eyebrow::before { content:""; width:24px; height:1px; background:var(--gold); }
+    h1 { font-size:clamp(37px,5.5vw,66px); line-height:1.28; letter-spacing:-2px; margin:18px 0 17px; font-weight:800; }
+    h1 span { color:var(--gold); }
+    .intro { color:var(--muted); line-height:2.15; font-size:16px; max-width:510px; margin:0; }
+    .hero-actions { display:flex; gap:12px; align-items:center; margin-top:27px; flex-wrap:wrap; }
+    .primary-link { color:#172033; text-decoration:none; background:linear-gradient(135deg,#f6dfa8,#eac47b); padding:12px 21px; border-radius:13px; font-weight:800; box-shadow:0 10px 30px rgba(230,190,115,.18); }
+    .sub-link { color:var(--muted); text-decoration:none; font-size:13px; padding:10px; }
+    .tree-stage { min-height:490px; display:grid; place-items:center; position:relative; isolation:isolate; }
+    .glow { position:absolute; width:360px; height:360px; border-radius:50%; background:rgba(102,174,171,.14); filter:blur(65px); z-index:-1; }
+    .tree { width:min(100%,430px); height:auto; overflow:visible; filter:drop-shadow(0 24px 26px rgba(0,0,0,.28)); animation:float 6s ease-in-out infinite; }
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-9px)} }
+    .star { transform-origin:200px 42px; animation:twinkle 3.5s ease-in-out infinite; }
+    @keyframes twinkle { 0%,100%{opacity:.82; transform:scale(1)} 50%{opacity:1; transform:scale(1.09)} }
+    .ornament { animation:sway 4s ease-in-out infinite; transform-box:fill-box; transform-origin:top center; }
+    .ornament:nth-of-type(2n) { animation-delay:-1.7s; }
+    @keyframes sway { 0%,100%{transform:rotate(-2deg)} 50%{transform:rotate(2deg)} }
+    .caption { position:absolute; bottom:12px; color:rgba(230,236,249,.62); font-size:11px; letter-spacing:2px; }
+    .form-section { padding:25px 0 86px; scroll-margin-top:20px; }
+    .section-head { text-align:center; margin-bottom:28px; }
+    .section-head h2 { font-size:clamp(25px,3vw,34px); margin:0 0 9px; }
+    .section-head p { margin:0; color:var(--muted); font-size:14px; }
+    .form-card { max-width:720px; margin:auto; padding:clamp(22px,4vw,38px); background:linear-gradient(145deg,rgba(27,39,67,.91),rgba(17,25,45,.88)); border:1px solid var(--line); border-radius:25px; box-shadow:var(--shadow); backdrop-filter:blur(18px); }
+    .field { margin-bottom:21px; }
+    label, .field-label { display:block; font-size:13px; font-weight:700; margin-bottom:9px; color:#e9edf8; }
+    input, textarea { width:100%; border:1px solid rgba(255,255,255,.13); border-radius:13px; background:rgba(5,10,23,.34); color:var(--text); padding:14px 15px; font:inherit; outline:none; transition:border .2s, box-shadow .2s; }
+    input:focus, textarea:focus { border-color:rgba(141,224,207,.7); box-shadow:0 0 0 3px rgba(141,224,207,.09); }
+    input::placeholder, textarea::placeholder { color:#78859e; }
+    textarea { min-height:142px; resize:vertical; line-height:1.9; }
+    .hint { display:flex; justify-content:space-between; gap:12px; color:#8390a9; font-size:11px; margin-top:7px; }
+    .choices { display:grid; grid-template-columns:1fr 1fr; gap:11px; }
+    .choice { position:relative; }
+    .choice input { position:absolute; opacity:0; pointer-events:none; }
+    .choice label { display:flex; align-items:center; gap:10px; min-height:58px; margin:0; padding:12px 14px; border:1px solid var(--line); border-radius:13px; cursor:pointer; color:var(--muted); background:rgba(255,255,255,.025); transition:.2s; }
+    .choice label span:first-child { font-size:20px; }
+    .choice input:checked + label { border-color:rgba(246,215,139,.65); background:rgba(246,215,139,.08); color:var(--text); }
+    .choice input:focus-visible + label { outline:2px solid var(--mint); outline-offset:3px; }
+    .send { width:100%; border:0; border-radius:14px; padding:15px 18px; font:inherit; font-weight:800; color:#172033; background:linear-gradient(135deg,#f7e1ad,#e8c47f); cursor:pointer; box-shadow:0 12px 30px rgba(230,190,115,.13); transition:transform .2s, opacity .2s; }
+    .send:hover { transform:translateY(-2px); }
+    .send:disabled { opacity:.55; cursor:wait; transform:none; }
+    .status { display:none; margin-top:15px; padding:12px 14px; border-radius:12px; font-size:13px; line-height:1.8; }
+    .status.show { display:block; }
+    .status.success { color:#b7f2df; background:rgba(64,169,133,.12); border:1px solid rgba(111,218,184,.24); }
+    .status.error { color:#ffc0c8; background:rgba(197,73,92,.12); border:1px solid rgba(255,156,170,.22); }
+    .privacy { text-align:center; color:#8390a9; font-size:11px; margin:15px 0 0; line-height:1.9; }
+    .hp { position:absolute!important; width:1px!important; height:1px!important; overflow:hidden!important; clip:rect(0,0,0,0)!important; white-space:nowrap!important; }
+    .bottom { border-top:1px solid rgba(255,255,255,.08); padding:22px 0 30px; display:flex; justify-content:space-between; gap:12px; color:#74819a; font-size:11px; }
+    .bottom strong { color:#c4cce0; font-weight:600; }
+    @media (max-width:800px) {
+      .hero { grid-template-columns:1fr; gap:5px; padding-top:30px; text-align:center; }
+      .intro { margin:auto; }
+      .hero-actions { justify-content:center; }
+      .tree-stage { min-height:390px; order:-1; }
+      .tree { width:min(84%,370px); }
+      .caption { bottom:0; }
+    }
+    @media (max-width:520px) {
+      .wrap { width:min(100% - 26px,1120px); }
+      header { padding:17px 0; }
+      .top-note { font-size:10px; }
+      .hero { padding-bottom:47px; }
+      .tree-stage { min-height:330px; }
+      .choices { grid-template-columns:1fr; }
+      .form-card { border-radius:19px; }
+      .bottom { flex-direction:column; text-align:center; }
+    }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important; scroll-behavior:auto!important; transition:none!important; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="#" aria-label="درخت آرزوها">
+        <span class="brand-mark">✧</span>
+        <span>درخت آرزوها</span>
+      </a>
+      <span class="top-note">یک گوشه‌ی کوچک برای امیدهای بزرگ</span>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow">THE WISH TREE · 2026</div>
+          <h1>هر آرزو،<br><span>یک روشنایی</span></h1>
+          <p class="intro">بعضی آرزوها فقط یک جمله‌اند؛ اما پشت همان جمله، دنیایی از امید پنهان شده. آرزویت را بنویس و به شاخه‌ای از این درخت بسپار.</p>
+          <div class="hero-actions">
+            <a class="primary-link" href="#wish-form">ثبت آرزو <span aria-hidden="true">←</span></a>
+            <a class="sub-link" href="#wish-form">چند لحظه برای نوشتن وقت بگذار</a>
+          </div>
+        </div>
+
+        <div class="tree-stage" aria-label="تصویر درختی نورانی با آرایه‌ای از ستاره‌ها">
+          <div class="glow"></div>
+          <svg class="tree" viewBox="0 0 400 480" role="img" aria-hidden="true">
+            <defs>
+              <linearGradient id="pine" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#477e78"/><stop offset=".48" stop-color="#285b59"/><stop offset="1" stop-color="#173b43"/>
+              </linearGradient>
+              <linearGradient id="trunk" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#704b45"/><stop offset=".5" stop-color="#b17a59"/><stop offset="1" stop-color="#5a3a3a"/></linearGradient>
+              <radialGradient id="gold"><stop stop-color="#fff7d5"/><stop offset=".55" stop-color="#f6d78b"/><stop offset="1" stop-color="#b98445"/></radialGradient>
+              <filter id="soft"><feGaussianBlur stdDeviation="5"/></filter>
+            </defs>
+            <ellipse cx="200" cy="442" rx="120" ry="13" fill="#8bcac0" opacity=".13" filter="url(#soft)"/>
+            <path d="M181 384h38v61h-38z" fill="url(#trunk)" rx="5"/>
+            <path d="M200 63 83 230h70L66 319h92L91 391h218l-67-72h92l-87-89h70z" fill="url(#pine)" stroke="#79b9a6" stroke-opacity=".23" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M200 63 83 230h70L66 319h92L91 391" fill="none" stroke="#a2d4bb" stroke-opacity=".18" stroke-width="3"/>
+            <path d="M200 63 317 230h-70l87 89h-92l67 72" fill="none" stroke="#0d2c35" stroke-opacity=".42" stroke-width="3"/>
+            <path d="M200 93 113 224h51L92 308h74l-51 67h170l-51-67h74l-72-84h51z" fill="none" stroke="#a9d9c2" stroke-opacity=".13" stroke-width="2"/>
+            <g class="star"><path d="m200 19 8 17 19 2-14 12 4 19-17-10-17 10 4-19-14-12 19-2z" fill="url(#gold)"/><circle cx="200" cy="43" r="25" fill="#f5d68c" opacity=".16" filter="url(#soft)"/></g>
+            <path d="M139 185c39 20 83 18 123-2M112 275c58 22 119 23 176-1M119 350c54 17 108 17 162 0" fill="none" stroke="#e6c98c" stroke-opacity=".5" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/>
+            <g class="ornament">
+              <path d="M145 185v14" stroke="#e8d8b4" stroke-width="1.5"/><circle cx="145" cy="205" r="8" fill="url(#gold)"/><circle cx="142" cy="202" r="2" fill="#fff" opacity=".7"/>
+            </g>
+            <g class="ornament">
+              <path d="M247 170v16" stroke="#e8d8b4" stroke-width="1.5"/><circle cx="247" cy="197" r="9" fill="#d58eb2"/><circle cx="244" cy="194" r="2" fill="#fff" opacity=".7"/>
+            </g>
+            <g class="ornament">
+              <path d="M105 275v13" stroke="#e8d8b4" stroke-width="1.5"/><circle cx="105" cy="297" r="8" fill="#8fc9e5"/><circle cx="102" cy="294" r="2" fill="#fff" opacity=".7"/>
+            </g>
+            <g class="ornament">
+              <path d="M290 270v15" stroke="#e8d8b4" stroke-width="1.5"/><circle cx="290" cy="295" r="9" fill="url(#gold)"/><circle cx="287" cy="292" r="2" fill="#fff" opacity=".7"/>
+            </g>
+            <g class="ornament">
+              <path d="M164 320v13" stroke="#e8d8b4" stroke-width="1.5"/><circle cx="164" cy="342" r="8" fill="#d58eb2"/><circle cx="161" cy="339" r="2" fill="#fff" opacity=".7"/>
+            </g>
+            <g class="ornament">
+              <path d="M238 330v12" stroke="#e8d8b4" stroke-width="1.5"/><circle cx="238" cy="351" r="8" fill="#8fc9e5"/><circle cx="235" cy="348" r="2" fill="#fff" opacity=".7"/>
+            </g>
+            <g fill="#f8e5b1">
+              <path d="m93 158 3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z" opacity=".8"/>
+              <path d="m302 130 2.5 6 6.5 1-5 4.5 1.2 6.5-5.7-3.3-5.7 3.3 1.2-6.5-5-4.5 6.5-1z" opacity=".72"/>
+              <path d="m328 225 2 5 5.5.8-4 4 1 5.5-4.5-2.7-4.5 2.7 1-5.5-4-4 5.5-.8z" opacity=".65"/>
+              <circle cx="74" cy="248" r="2.5"/><circle cx="326" cy="175" r="2"/><circle cx="67" cy="347" r="2"/>
+            </g>
+          </svg>
+          <div class="caption">LET YOUR WISH SHINE</div>
+        </div>
+      </section>
+
+      <section class="form-section" id="wish-form">
+        <div class="section-head">
+          <h2>آرزویت را به درخت بسپار</h2>
+          <p>لازم نیست طولانی باشد؛ فقط از ته دل بنویس.</p>
+        </div>
+
+        <form class="form-card" id="wishForm">
+          <div class="field">
+            <label for="sender">اسمت چیه؟ <span style="color:#8390a9;font-weight:400">(اختیاری)</span></label>
+            <input id="sender" name="sender" maxlength="45" autocomplete="nickname" placeholder="می‌تونی ناشناس هم بمونی">
+          </div>
+
+          <div class="field">
+            <span class="field-label">این آرزو برای کیه؟</span>
+            <div class="choices">
+              <div class="choice">
+                <input type="radio" id="forMe" name="recipient" value="برای خودم" checked>
+                <label for="forMe"><span>🌱</span><span>برای خودم</span></label>
+              </div>
+              <div class="choice">
+                <input type="radio" id="forHost" name="recipient" value="برای میزبان">
+                <label for="forHost"><span>✨</span><span>برای میزبان</span></label>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="wish">آرزوت رو بنویس</label>
+            <textarea id="wish" name="wish" minlength="3" maxlength="1200" required placeholder="امیدوارم روزی..."></textarea>
+            <div class="hint"><span>آرزویت با احترام دریافت می‌شود.</span><span id="counter">۰ / ۱۲۰۰</span></div>
+          </div>
+
+          <div class="hp" aria-hidden="true">
+            <label for="website">این فیلد را خالی بگذار</label>
+            <input id="website" name="website" tabindex="-1" autocomplete="off">
+          </div>
+
+          <button class="send" id="sendButton" type="submit">سپردن آرزو به درخت <span aria-hidden="true">✦</span></button>
+          <div class="status" id="status" role="status" aria-live="polite"></div>
+          <p class="privacy">با ارسال آرزو، متن آن در صندوق دریافت پروژه ثبت می‌شود. لطفاً اطلاعات خصوصی یا راه‌های تماس خودت را ننویس.</p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="bottom">
+      <span><strong>درخت آرزوها</strong> · هر آرزو ارزش شنیده‌شدن دارد.</span>
+      <span>ساخته‌شده با کمی امید و نور ✧</span>
+    </footer>
+  </div>
+
+  <script>
+    /*
+      تنظیمات اتصال:
+      1) توکن تازه‌ی ربات ایتایار را جایگزین مقدار زیر کن.
+      2) شناسه مقصد را در صورت نیاز اصلاح کن.
+      هشدار: این روش توکن را در کد عمومی سایت قابل مشاهده می‌کند.
+      ارسال مستقیم مرورگر همچنین به فعال بودن CORS در سرویس ایتایار نیاز دارد.
+    */
+    const EITAA_TOKEN = "PASTE_NEW_EITAAYAR_BOT_TOKEN_HERE";
+    const EITAA_CHAT_ID = "10977332";
+    const EITAA_API_BASE = "https://eitaayar.ir/api";
+
+    const form = document.getElementById("wishForm");
+    const wishInput = document.getElementById("wish");
+    const counter = document.getElementById("counter");
+    const sendButton = document.getElementById("sendButton");
+    const statusBox = document.getElementById("status");
+
+    const toPersianDigits = value => String(value).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
+
+    wishInput.addEventListener("input", () => {
+      counter.textContent = `${toPersianDigits(wishInput.value.length)} / ۱۲۰۰`;
+    });
+
+    function showStatus(message, type) {
+      statusBox.textContent = message;
+      statusBox.className = `status show ${type}`;
+    }
+
+    form.addEventListener("submit", async event => {
+      event.preventDefault();
+
+      if (document.getElementById("website").value.trim()) return;
+
+      const sender = document.getElementById("sender").value.trim();
+      const wish = wishInput.value.trim();
+      const recipient = document.querySelector('input[name="recipient"]:checked')?.value || "برای خودم";
+
+      if (wish.length < 3) {
+        showStatus("آرزوت خیلی کوتاهه؛ چند کلمه بیشتر بنویس.", "error");
+        return;
+      }
+
+      if (!EITAA_TOKEN || EITAA_TOKEN.includes("PASTE_NEW")) {
+        showStatus("اتصال هنوز تنظیم نشده است. مدیر سایت باید توکن تازه‌ی ربات را در تنظیمات کد قرار دهد.", "error");
+        return;
+      }
+
+      const message = [
+        "🌟 آرزوی تازه‌ای به درخت سپرده شد",
+        "━━━━━━━━━━━━━━",
+        `🎁 نوع آرزو: ${recipient}`,
+        `👤 فرستنده: ${sender || "ناشناس"}`,
+        "",
+        "💌 متن آرزو:",
+        wish,
+        "",
+        "🌲 ثبت‌شده از وب‌سایت درخت آرزوها"
+      ].join("\n");
+
+      sendButton.disabled = true;
+      sendButton.textContent = "در حال فرستادن آرزو…";
+
+      try {
+        const body = new URLSearchParams({
+          chat_id: EITAA_CHAT_ID,
+          text: message
+        });
+
+        const response = await fetch(`${EITAA_API_BASE}/${encodeURIComponent(EITAA_TOKEN)}/sendMessage`, {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+          body: body.toString()
+        });
+
+        let result;
+        try { result = await response.json(); }
+        catch { throw new Error("پاسخ سرویس قابل خواندن نبود."); }
+
+        if (!response.ok || result.ok !== true) {
+          throw new Error(result.description || result.message || "سرویس ارسال پیام را نپذیرفت.");
+        }
+
+        showStatus("آرزوت با موفقیت به درخت سپرده شد. ممنون که امیدت رو با ما قسمت کردی ✨", "success");
+        form.reset();
+        counter.textContent = "۰ / ۱۲۰۰";
+      } catch (error) {
+        const msg = error instanceof TypeError
+          ? "مرورگر نتوانست به سرویس ایتایار وصل شود. ممکن است CORS یا دسترسی شبکه مانع شده باشد."
+          : (error.message || "ارسال آرزو انجام نشد.");
+        showStatus(`ارسال انجام نشد: ${msg}`, "error");
+      } finally {
+        sendButton.disabled = false;
+        sendButton.innerHTML = 'سپردن آرزو به درخت <span aria-hidden="true">✦</span>';
+      }
+    });
+  </script>
+</body>
+</html>
