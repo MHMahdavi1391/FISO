@@ -427,7 +427,7 @@
       }
 
       if (!EITAA_TOKEN || EITAA_TOKEN.includes("PASTE_NEW")) {
-        showStatus("اتصال هنوز تنظیم نشده است. مدیر سایت باید توکن تازه‌ی ربات را در تنظیمات کد قرار دهد.", "error");
+        showStatus("فعلاً امکان ثبت آرزو وجود ندارد. لطفاً کمی بعد دوباره تلاش کن.", "error");
         return;
       }
 
@@ -462,12 +462,12 @@
           body: body.toString()
         });
 
-        showStatus("درخواست ارسال شد. به‌دلیل محدودیت پاسخ‌دهی ایتایار، سایت نمی‌تواند رسید قطعی دریافت کند؛ اگر پیام در گروه ظاهر نشد، کمی بعد بررسی کن. ✨", "success");
+        showStatus("آرزوت برای ثبت فرستاده شد. ممنون که آن را با درخت آرزوها به اشتراک گذاشتی. ✨", "success");
         form.reset();
         counter.textContent = "۰ / ۱۲۰۰";
       } catch (error) {
-        const msg = "ارتباط با ایتایار برقرار نشد. هنوز نمی‌توان گفت آرزو ارسال شده یا نه؛ قبل از تلاش دوباره، گروه ایتا را بررسی کن.";
-        showStatus(`ارسال انجام نشد: ${msg}`, "error");
+        const msg = "فعلاً ارسال آرزوت ممکن نشد. لطفاً کمی بعد دوباره تلاش کن.";
+        showStatus(msg, "error");
       } finally {
         sendButton.disabled = false;
         sendButton.innerHTML = 'سپردن آرزو به درخت <span aria-hidden="true">✦</span>';
