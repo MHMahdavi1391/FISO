@@ -452,22 +452,33 @@
           text: message
         });
 
-        // The endpoint accepts the POST, but its response is not readable cross-origin.
-        // no-cors lets the browser send a safelisted form request; the opaque response
-        // cannot confirm delivery, so the UI must not claim a verified success.
-        await fetch(`${EITAA_API_BASE}/${encodeURIComponent(EITAA_TOKEN)}/sendMessage`, {
+        // Try a normal CORS request so the page can read EitaaYar's JSON receipt.
+        // If EitaaYar does not allow this origin, the browser will block access to
+        // the response. The request may still have reached the API, so do not auto-retry.
+        const response = await fetch(`${EITAA_API_BASE}/${encodeURIComponent(EITAA_TOKEN)}/sendMessage`, {
           method: "POST",
-          mode: "no-cors",
+          mode: "cors",
           headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
           body: body.toString()
         });
 
-        showStatus("درخواست ارسال شد. به‌دلیل محدودیت پاسخ‌دهی ایتایار، سایت نمی‌تواند رسید قطعی دریافت کند؛ اگر پیام در گروه ظاهر نشد، کمی بعد بررسی کن. ✨", "success");
+        let result;
+        try {
+          result = await response.json();
+        } catch {
+          throw new Error("UNREADABLE_RESPONSE");
+        }
+
+        if (!response.ok || result?.ok !== true) {
+          showStatus("ایتایار درخواست را تأیید نکرد؛ آرزوت در فرم باقی ماند. لطفاً تنظیمات ربات و مقصد را بررسی کن.", "error");
+          return;
+        }
+
+        showStatus("آرزوت با موفقیت به درخت سپرده شد و پاسخ تأیید ایتایار دریافت شد. ✨", "success");
         form.reset();
         counter.textContent = "۰ / ۱۲۰۰";
       } catch (error) {
-        const msg = "ارتباط با ایتایار برقرار نشد. هنوز نمی‌توان گفت آرزو ارسال شده یا نه؛ قبل از تلاش دوباره، گروه ایتا را بررسی کن.";
-        showStatus(`ارسال انجام نشد: ${msg}`, "error");
+        showStatus("پاسخ قابل‌خواندن از ایتایار دریافت نشد. ممکن است درخواست به مقصد رسیده باشد؛ لطفاً قبل از ارسال دوباره، گروه ایتا را بررسی کن. متن آرزوت پاک نشده است.", "error");
       } finally {
         sendButton.disabled = false;
         sendButton.innerHTML = 'سپردن آرزو به درخت <span aria-hidden="true">✦</span>';
