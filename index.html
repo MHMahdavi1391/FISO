@@ -412,6 +412,12 @@
       statusBox.className = `status show ${type}`;
     }
 
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[char]);
+    }
+
     form.addEventListener("submit", async event => {
       event.preventDefault();
 
@@ -434,32 +440,35 @@
       const message = [
         "🌟 آرزوی تازه‌ای به درخت سپرده شد",
         "━━━━━━━━━━━━━━",
-        `🎁 نوع آرزو: ${recipient}`,
-        `👤 فرستنده: ${sender || "ناشناس"}`,
+        `🎁 نوع آرزو: ${escapeHtml(recipient)}`,
+        `👤 فرستنده: ${escapeHtml(sender || "ناشناس")}`,
         "",
         "💌 متن آرزو:",
-        wish,
+        escapeHtml(wish),
         "",
         "🌲 ثبت‌شده از وب‌سایت درخت آرزوها"
-      ].join("\n");
+      ].join("\\n");
 
       sendButton.disabled = true;
       sendButton.textContent = "در حال فرستادن آرزو…";
 
       try {
-        const body = new URLSearchParams({
+        // Build the GET URL from parameters so Persian text, spaces and symbols
+        // are encoded safely instead of being concatenated into the URL manually.
+        const params = new URLSearchParams({
           chat_id: EITAA_CHAT_ID,
-          text: message
+          text: message,
+          date: "0",
+          parse_mode: "html",
+          pin: "on",
+          viewCountForDelete: ""
         });
 
-        // Try a normal CORS request so the page can read EitaaYar's JSON receipt.
-        // If EitaaYar does not allow this origin, the browser will block access to
-        // the response. The request may still have reached the API, so do not auto-retry.
-        const response = await fetch(`${EITAA_API_BASE}/${encodeURIComponent(EITAA_TOKEN)}/sendMessage`, {
-          method: "POST",
+        const requestUrl = `${EITAA_API_BASE}/${encodeURIComponent(EITAA_TOKEN)}/sendMessage?${params.toString()}`;
+        const response = await fetch(requestUrl, {
+          method: "GET",
           mode: "cors",
-          headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
-          body: body.toString()
+          cache: "no-store"
         });
 
         let result;
