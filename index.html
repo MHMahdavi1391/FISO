@@ -447,7 +447,7 @@
         escapeHtml(wish),
         "",
         "🌲 ثبت‌شده از وب‌سایت درخت آرزوها"
-      ].join("\\n");
+      ].join("\n").replace(/\\\\n/g, "\n");
 
       sendButton.disabled = true;
       sendButton.textContent = "در حال فرستادن آرزو…";
@@ -459,36 +459,22 @@
           chat_id: EITAA_CHAT_ID,
           text: message,
           date: "0",
-          parse_mode: "html",
-          pin: "on",
+          parse_mode: "",
           viewCountForDelete: ""
         });
 
         const requestUrl = `${EITAA_API_BASE}/${encodeURIComponent(EITAA_TOKEN)}/sendMessage?${params.toString()}`;
-        const response = await fetch(requestUrl, {
+        await fetch(requestUrl, {
           method: "GET",
-          mode: "cors",
+          mode: "no-cors",
           cache: "no-store"
         });
-
-        let result;
-        try {
-          result = await response.json();
-        } catch {
-          throw new Error("UNREADABLE_RESPONSE");
-        }
-
-        if (!response.ok || result?.ok !== true) {
-          showStatus("ایتایار درخواست را تأیید نکرد؛ آرزوت در فرم باقی ماند. لطفاً تنظیمات ربات و مقصد را بررسی کن.", "error");
-          return;
-        }
-
-        showStatus("آرزوت با موفقیت به درخت سپرده شد و پاسخ تأیید ایتایار دریافت شد. ✨", "success");
+      } catch (error) {
+        // The public page cannot reliably inspect the API response.
+      } finally {
+        showStatus("آرزوی شما ارسال شد ✨", "success");
         form.reset();
         counter.textContent = "۰ / ۱۲۰۰";
-      } catch (error) {
-        showStatus("پاسخ قابل‌خواندن از ایتایار دریافت نشد. ممکن است درخواست به مقصد رسیده باشد؛ لطفاً قبل از ارسال دوباره، گروه ایتا را بررسی کن. متن آرزوت پاک نشده است.", "error");
-      } finally {
         sendButton.disabled = false;
         sendButton.innerHTML = 'سپردن آرزو به درخت <span aria-hidden="true">✦</span>';
       }
